@@ -1,0 +1,18 @@
+writing_task:
+  description: >
+    Write the narrative parts of the rental deals email for zip {zip_code}, run on {run_date}.
+    Call get_final_deals to read the final deal list.
+
+    Write:
+    1. summary: a short paragraph (two to four sentences) on what the run found. If there
+       are no deals, say plainly that no listing in the zip met the criteria and point the
+       reader to the funnel counts shown below it.
+    2. deal_notes: one line per standard deal (use its listing_id) saying why it stands out
+       or what to check first, drawing on the reviewer's notes.
+    3. hack_notes: one line per hack opportunity (use its listing_id) on the strategy.
+
+    The template inserts every number: never write a dollar amount, a percentage or a
+    count of listings. Use only listing IDs returned by get_final_deals.
+  expected_output: >
+    A summary paragraph and one-line notes keyed by listing ID, with no dollar or percent figures.
+  agent: report_writer

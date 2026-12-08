@@ -1,0 +1,43 @@
+[
+ {
+  "id": "109-Fixture-Ln,-Atlanta,-GA-30318",
+  "formattedAddress": "109 Fixture Ln, Atlanta, GA 30318",
+  "addressLine1": "109 Fixture Ln",
+  "city": "Atlanta",
+  "state": "GA",
+  "zipCode": "30318",
+  "county": "Fulton",
+  "stateFips": "13",
+  "countyFips": "121",
+  "propertyType": "Single Family",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "squareFootage": 1350,
+  "yearBuilt": 1995,
+  "hoa": null,
+  "status": "Active",
+  "price": 140000,
+  "listingType": "Standard",
+  "listedDate": "2025-10-25T00:00:00.000Z",
+  "daysOnMarket": 400,
+  "mlsName": "SyntheticMLS",
+  "mlsNumber": "SYN109",
+  "history": {
+   "2025-10-25": {
+    "event": "Sale Listing",
+    "price": 165000,
+    "listedDate": "2025-10-25T00:00:00.000Z"
+   },
+   "2026-02-01": {
+    "event": "Sale Listing",
+    "price": 150000,
+    "listedDate": "2025-10-25T00:00:00.000Z"
+   },
+   "2026-06-01": {
+    "event": "Sale Listing",
+    "price": 140000,
+    "listedDate": "2025-10-25T00:00:00.000Z"
+   }
+  }
+ }
+]

@@ -1,0 +1,301 @@
+[
+ {
+  "id": "101-Fixture-Ln,-Atlanta,-GA-30318",
+  "formattedAddress": "101 Fixture Ln, Atlanta, GA 30318",
+  "addressLine1": "101 Fixture Ln",
+  "city": "Atlanta",
+  "state": "GA",
+  "zipCode": "30318",
+  "county": "Fulton",
+  "stateFips": "13",
+  "countyFips": "121",
+  "propertyType": "Single Family",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "squareFootage": 1400,
+  "yearBuilt": 1995,
+  "hoa": null,
+  "status": "Active",
+  "price": 150000,
+  "listingType": "Standard",
+  "listedDate": "2026-11-01T00:00:00.000Z",
+  "daysOnMarket": 12,
+  "mlsName": "SyntheticMLS",
+  "mlsNumber": "SYN101",
+  "history": {
+   "2026-11-01": {
+    "event": "Sale Listing",
+    "price": 150000,
+    "listingType": "Standard",
+    "listedDate": "2026-11-01T00:00:00.000Z",
+    "daysOnMarket": 12
+   }
+  }
+ },
+ {
+  "id": "102-Fixture-Ln,-Atlanta,-GA-30318",
+  "formattedAddress": "102 Fixture Ln, Atlanta, GA 30318",
+  "addressLine1": "102 Fixture Ln",
+  "city": "Atlanta",
+  "state": "GA",
+  "zipCode": "30318",
+  "county": "Fulton",
+  "stateFips": "13",
+  "countyFips": "121",
+  "propertyType": "Single Family",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "squareFootage": 1500,
+  "yearBuilt": 1995,
+  "hoa": null,
+  "status": "Active",
+  "price": 260000,
+  "listingType": "Standard",
+  "listedDate": "2026-11-01T00:00:00.000Z",
+  "daysOnMarket": 20,
+  "mlsName": "SyntheticMLS",
+  "mlsNumber": "SYN102",
+  "history": {
+   "2026-11-01": {
+    "event": "Sale Listing",
+    "price": 260000,
+    "listingType": "Standard",
+    "listedDate": "2026-11-01T00:00:00.000Z",
+    "daysOnMarket": 20
+   }
+  }
+ },
+ {
+  "id": "103-Fixture-Ln,-Atlanta,-GA-30318",
+  "formattedAddress": "103 Fixture Ln, Atlanta, GA 30318",
+  "addressLine1": "103 Fixture Ln",
+  "city": "Atlanta",
+  "state": "GA",
+  "zipCode": "30318",
+  "county": "Fulton",
+  "stateFips": "13",
+  "countyFips": "121",
+  "propertyType": "Single Family",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "squareFootage": 1400,
+  "yearBuilt": 1995,
+  "hoa": null,
+  "status": "Active",
+  "price": 160000,
+  "listingType": "Standard",
+  "listedDate": "2026-11-01T00:00:00.000Z",
+  "daysOnMarket": 40,
+  "mlsName": "SyntheticMLS",
+  "mlsNumber": "SYN103",
+  "history": {
+   "2026-11-01": {
+    "event": "Sale Listing",
+    "price": 160000,
+    "listingType": "Standard",
+    "listedDate": "2026-11-01T00:00:00.000Z",
+    "daysOnMarket": 40
+   }
+  }
+ },
+ {
+  "id": "104-Fixture-Ln,-Atlanta,-GA-30318",
+  "formattedAddress": "104 Fixture Ln, Atlanta, GA 30318",
+  "addressLine1": "104 Fixture Ln",
+  "city": "Atlanta",
+  "state": "GA",
+  "zipCode": "30318",
+  "county": "Fulton",
+  "stateFips": "13",
+  "countyFips": "121",
+  "propertyType": "Single Family",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "squareFootage": 1450,
+  "yearBuilt": 1995,
+  "hoa": null,
+  "status": "Active",
+  "price": 205000,
+  "listingType": "Standard",
+  "listedDate": "2026-11-01T00:00:00.000Z",
+  "daysOnMarket": 70,
+  "mlsName": "SyntheticMLS",
+  "mlsNumber": "SYN104",
+  "history": {
+   "2026-11-01": {
+    "event": "Sale Listing",
+    "price": 205000,
+    "listingType": "Standard",
+    "listedDate": "2026-11-01T00:00:00.000Z",
+    "daysOnMarket": 70
+   }
+  }
+ },
+ {
+  "id": "105-Fixture-Ln,-Atlanta,-GA-30318",
+  "formattedAddress": "105 Fixture Ln, Atlanta, GA 30318",
+  "addressLine1": "105 Fixture Ln",
+  "city": "Atlanta",
+  "state": "GA",
+  "zipCode": "30318",
+  "county": "Fulton",
+  "stateFips": "13",
+  "countyFips": "121",
+  "propertyType": "Single Family",
+  "bedrooms": 3,
+  "bathrooms": 1,
+  "squareFootage": 1300,
+  "yearBuilt": 1962,
+  "hoa": null,
+  "status": "Active",
+  "price": 120000,
+  "listingType": "Standard",
+  "listedDate": "2026-11-01T00:00:00.000Z",
+  "daysOnMarket": 100,
+  "mlsName": "SyntheticMLS",
+  "mlsNumber": "SYN105",
+  "history": {
+   "2026-11-01": {
+    "event": "Sale Listing",
+    "price": 120000,
+    "listingType": "Standard",
+    "listedDate": "2026-11-01T00:00:00.000Z",
+    "daysOnMarket": 100
+   }
+  }
+ },
+ {
+  "id": "106-Fixture-Ln,-Atlanta,-GA-30318",
+  "formattedAddress": "106 Fixture Ln, Atlanta, GA 30318",
+  "addressLine1": "106 Fixture Ln",
+  "city": "Atlanta",
+  "state": "GA",
+  "zipCode": "30318",
+  "county": "Fulton",
+  "stateFips": "13",
+  "countyFips": "121",
+  "propertyType": "Single Family",
+  "bedrooms": 4,
+  "bathrooms": 3,
+  "squareFootage": 2400,
+  "yearBuilt": 1995,
+  "hoa": null,
+  "status": "Active",
+  "price": 250000,
+  "listingType": "Standard",
+  "listedDate": "2026-11-01T00:00:00.000Z",
+  "daysOnMarket": 25,
+  "mlsName": "SyntheticMLS",
+  "mlsNumber": "SYN106",
+  "history": {
+   "2026-11-01": {
+    "event": "Sale Listing",
+    "price": 250000,
+    "listingType": "Standard",
+    "listedDate": "2026-11-01T00:00:00.000Z",
+    "daysOnMarket": 25
+   }
+  }
+ },
+ {
+  "id": "107-Fixture-Ln,-Atlanta,-GA-30318",
+  "formattedAddress": "107 Fixture Ln, Atlanta, GA 30318",
+  "addressLine1": "107 Fixture Ln",
+  "city": "Atlanta",
+  "state": "GA",
+  "zipCode": "30318",
+  "county": "Fulton",
+  "stateFips": "13",
+  "countyFips": "121",
+  "propertyType": "Single Family",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "squareFootage": 1600,
+  "yearBuilt": 1995,
+  "hoa": null,
+  "status": "Active",
+  "price": 450000,
+  "listingType": "Standard",
+  "listedDate": "2026-11-01T00:00:00.000Z",
+  "daysOnMarket": 5,
+  "mlsName": "SyntheticMLS",
+  "mlsNumber": "SYN107",
+  "history": {
+   "2026-11-01": {
+    "event": "Sale Listing",
+    "price": 450000,
+    "listingType": "Standard",
+    "listedDate": "2026-11-01T00:00:00.000Z",
+    "daysOnMarket": 5
+   }
+  }
+ },
+ {
+  "id": "108-Fixture-Ln,-Atlanta,-GA-30318",
+  "formattedAddress": "108 Fixture Ln, Atlanta, GA 30318",
+  "addressLine1": "108 Fixture Ln",
+  "city": "Atlanta",
+  "state": "GA",
+  "zipCode": "30318",
+  "county": "Fulton",
+  "stateFips": "13",
+  "countyFips": "121",
+  "propertyType": "Single Family",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "squareFootage": 1400,
+  "yearBuilt": 1995,
+  "hoa": null,
+  "status": "Active",
+  "price": 170000,
+  "listingType": "Standard",
+  "listedDate": "2026-11-01T00:00:00.000Z",
+  "daysOnMarket": 200,
+  "mlsName": "SyntheticMLS",
+  "mlsNumber": "SYN108",
+  "history": {
+   "2026-11-01": {
+    "event": "Sale Listing",
+    "price": 170000,
+    "listingType": "Standard",
+    "listedDate": "2026-11-01T00:00:00.000Z",
+    "daysOnMarket": 200
+   }
+  }
+ },
+ {
+  "id": "110-Fixture-Ln,-Atlanta,-GA-30318",
+  "formattedAddress": "110 Fixture Ln, Atlanta, GA 30318",
+  "addressLine1": "110 Fixture Ln",
+  "city": "Atlanta",
+  "state": "GA",
+  "zipCode": "30318",
+  "county": "Fulton",
+  "stateFips": "13",
+  "countyFips": "121",
+  "propertyType": "Condo",
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "squareFootage": 1100,
+  "yearBuilt": 1975,
+  "hoa": {
+   "fee": 325
+  },
+  "status": "Active",
+  "price": 150000,
+  "listingType": "Standard",
+  "listedDate": "2026-11-01T00:00:00.000Z",
+  "daysOnMarket": 0,
+  "mlsName": "SyntheticMLS",
+  "mlsNumber": "SYN110",
+  "history": {
+   "2026-11-01": {
+    "event": "Sale Listing",
+    "price": 150000,
+    "listingType": "Standard",
+    "listedDate": "2026-11-01T00:00:00.000Z",
+    "daysOnMarket": 0
+   }
+  }
+ }
+]

@@ -1,0 +1,54 @@
+RENTAL DEALS FOR {{ zip }} ({{ run_date }})
+
+{{ summary }}
+
+RATES USED
+- Conventional investor, {{ inputs.loan_term }}-yr fixed: {{ rates.conventional_rate|rate }} ({{ rates.conventional_source|src }})
+{% for band, r in rates.dscr_rates.items() %}
+{% if not inputs.credit_band or band == inputs.credit_band %}
+- DSCR {{ band }}: {{ r.rate|rate }} + {{ r.points }} points
+{% endif %}
+{% endfor %}
+  {{ rates.dscr_source|src }}
+{% for n in rates.notes %}
+  ! {{ n|src }}
+{% endfor %}
+
+WHAT WAS CHECKED
+- Listings fetched: {{ funnel.fetched }}
+{% for label, w in funnel.per_window.items() %}
+  - {{ label }}: {{ w.listings }} listed, {{ w.passed_prefilter }} passed quick screens, {{ w.evaluated }} evaluated
+{% endfor %}
+- Near market value: {{ funnel.near_market_rejected }}; rent not verified: {{ funnel.rent_rejected }}; failed gates or stress test: {{ funnel.gates_failed }}; rejected by reviewer: {{ funnel.reviewer_rejected }}
+- Stopped because: {{ funnel.stop_reason }}
+
+{% if not deals %}
+NO DEALS FOUND: no listing in {{ zip }} met the criteria. See the counts above and the attached workbook.
+{% endif %}
+{% for d in deals %}
+{% set l = d.listing %}{% set r = d.rec %}
+{{ loop.index }}. {{ l.formattedAddress }}  (score {{ r.score.total|num(1) }})
+   List {{ l.price|money }}, value {{ r.value.value_estimate|money }} ({{ r.value.discount|pct }} below), {{ r.window_label }}
+   Rent used {{ r.rent.underwriting_rent|money }}/mo (range {{ r.rent.range_low|money }} to {{ r.rent.range_high|money }})
+{% for loan in [d.conventional, d.dscr] if loan %}
+   {{ loan.loan }} {{ loan.rate|rate }}: cash flow {{ loan.cash_flow_monthly|money }}/mo, CoC {{ loan.cash_on_cash|pct }}, cap {{ loan.cap_rate|pct }}, DSCR {{ loan.dscr|num(2) }}, stressed {{ loan.stressed_cash_flow_monthly|money }}/mo, passes: {{ 'yes' if loan.passes else 'no' }}
+{% endfor %}
+{% if d.note %}   Note: {{ d.note }}
+{% endif %}
+{% if r.reviewer %}   Reviewer: {{ r.reviewer.reason }}
+{% endif %}
+   RentCast ID: [{{ r.id }}], MLS {{ l.mlsNumber or 'n/a' }}{% if d.search_link %}, search link: {{ d.search_link }}{% endif %}
+
+{% endfor %}
+{% if hacks %}
+HACK OPPORTUNITIES (separate from the deals above)
+{% for hv in hacks %}
+- {{ hv.listing.formattedAddress }}: {{ hv.h.strategy|replace('_', ' ') }}, hacked rent {{ hv.h.hacked_rent|money }}, uplift {{ hv.h.uplift|pct }}, score {{ hv.h.score.total|num(1) }}
+  Layout assumption: {{ hv.h.layout_assumption|src }}
+{% if hv.h.explanation %}  Rent Hacker: {{ hv.h.explanation }}
+{% endif %}
+  RentCast ID: [{{ hv.rec.id }}]
+{% endfor %}
+{% endif %}
+
+Every number comes from RentCast and FRED data; agents wrote only the words. Workbook attached.

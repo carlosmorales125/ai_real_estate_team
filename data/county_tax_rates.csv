@@ -1,0 +1,2 @@
+# ACS 2020-2024 county property tax dataset (median tax / median value), CC BY 4.0, https://data.mendeley.com/datasets/4y2xvg8w5z/1 -- NOT YET POPULATED: download and fill rows; until then the 1.2% default in assumptions.yaml is used and flagged
+county_fips,county_name,state,effective_tax_rate

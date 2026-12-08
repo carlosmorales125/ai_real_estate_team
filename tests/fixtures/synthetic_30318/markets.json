@@ -1,0 +1,37 @@
+{
+ "zipCode": "30318",
+ "saleData": {
+  "medianPrice": 280000,
+  "medianDaysOnMarket": 45
+ },
+ "rentalData": {
+  "medianRent": 1800,
+  "medianDaysOnMarket": 30,
+  "dataByBedrooms": [
+   {
+    "bedrooms": 1,
+    "medianRent": 1250
+   },
+   {
+    "bedrooms": 2,
+    "medianRent": 1500
+   },
+   {
+    "bedrooms": 3,
+    "medianRent": 1900
+   },
+   {
+    "bedrooms": 4,
+    "medianRent": 2300
+   }
+  ],
+  "history": {
+   "2025-11": {
+    "medianRent": 1750
+   },
+   "2026-11": {
+    "medianRent": 1800
+   }
+  }
+ }
+}

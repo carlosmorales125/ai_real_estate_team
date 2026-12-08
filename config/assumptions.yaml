@@ -1,0 +1,113 @@
+# Rental Deal Finder assumptions.
+# Every number used in the math lives here. Each entry has a kind:
+#   sourced   = from live data or a dated published source (cited)
+#   criterion = an investor preference Carlos sets
+#   tune      = a data-quality or budget setting to calibrate on first runs
+# Changing a value here changes results with no code changes.
+
+screens:                       # Check 1: quick screens (prefilter only, never in the email)
+  min_rent_to_price: {value: 0.006, kind: tune, note: "1% rule floor, loosened to 0.6%"}
+  max_grm_vs_zip: {value: 1.10, kind: tune, note: "price/annual rent <= 1.1 x zip median GRM"}
+  fifty_pct_rule_share: {value: 0.50, kind: tune, note: "rough cash flow = 50% of stand-in rent - mortgage"}
+  max_candidates_per_run: {value: 15, kind: tune, note: "set by the free plan's call budget"}
+
+near_market:                   # Check 2
+  min_discount: {value: 0.05, kind: sourced, source: "https://www.zillow.com/zestimate", date: "2026-12-02", note: "~2.5x Zillow's 1.8% on-market median error"}
+  max_value_range_pct: {value: 0.25, kind: tune}
+  min_sale_comps: {value: 5, kind: tune}
+  flag_discount_over: {value: 0.30, kind: tune, note: "Deal Reviewer must explain"}
+
+rent:                          # Check 3
+  max_radius_miles: {value: 0.5, kind: tune}
+  days_old: {value: 365, kind: tune}
+  comp_count: {value: 15, kind: tune}
+  min_comps: {value: 5, kind: tune}
+  top_comps_for_median: {value: 5, kind: tune}
+  max_rent_range_pct: {value: 0.30, kind: tune}
+  comp_beds_tolerance: {value: 1, kind: tune}
+  comp_sqft_tolerance: {value: 0.25, kind: tune}
+
+expenses:                      # Check 4
+  default_property_tax_rate: {value: 0.012, kind: tune, note: "used only when the county is missing from data/county_tax_rates.csv"}
+  insurance_reference_price: {value: 300000, kind: sourced, source: "https://insurify.com/homeowners-insurance/knowledge/average-cost-of-homeowners-insurance/", date: "2026-12-01"}
+  landlord_insurance_multiplier: {value: 1.25, kind: sourced, source: "https://www.hippo.com/learn-center/landlord-insurance-cost"}
+  default_state_insurance_annual: {value: 2496, kind: tune, note: "fallback when the state is missing from data/state_insurance.csv (Georgia's Insurify average)"}
+  management_pct: {value: 0.10, kind: sourced, source: "https://ipropertymanagement.com/research/property-management-fees", date: "2026-07"}
+  leasing_fee_annual: {value: 400, kind: sourced, source: "https://ipropertymanagement.com/research/property-management-fees", date: "2026-07"}
+  maintenance_pct: {value: 0.08, kind: criterion, note: "middle of 5-10% range in Carlos's checklist"}
+  capex_annual: {value: 1205, kind: sourced, source: "Angi (roof, water heater); This Old House (HVAC)", note: "9150/20 + 8209/15 + 2000/10"}
+  owner_utilities_monthly: {value: 0, kind: criterion}
+  closing_cost_pct: {value: 0.01, kind: sourced, source: "https://nationalmortgageprofessional.com/news/closing-costs-stay-near-1-nationally-state-level-taxes-drive-variability"}
+  rehab: {value: 0, kind: criterion, note: "rent-ready assumed in the MVP"}
+  default_vacancy_rate: {value: null, kind: tune, note: "only used if FRED vacancy fails and nothing is cached; null = fail the run"}
+  pre_1980_year: {value: 1980, kind: criterion}
+
+gates:                         # Check 5 and 6
+  min_cap_rate: {value: 0.06, kind: criterion}
+  min_cash_flow_monthly: {value: 200, kind: criterion, note: "--min-cash-flow overrides"}
+  min_cash_on_cash: {value: 0.08, kind: criterion}
+  min_dscr: {value: 1.20, kind: criterion}
+  min_lender_dscr: {value: 1.00, kind: sourced, source: "https://accmortgage.com/wp-content/uploads/2026/09/DSCR-Matrix-ACCMortgage-2026.09.01.pdf", date: "2026-09-01"}
+  min_stressed_cash_flow_monthly: {value: 0, kind: criterion}
+  max_repair_payback_months: {value: 24, kind: criterion}
+
+stress:
+  rent_drop: {value: 0.10, kind: criterion}
+  vacancy_multiplier: {value: 2.0, kind: criterion}
+  big_repair_cost: {value: 9150, kind: sourced, source: "https://angi.com/articles/average-lifespan-home-features-and-costs-renovate-them.htm", note: "roof midpoint of 6,000-12,300"}
+
+score:                         # weights are a criterion; they only change order
+  cash_on_cash: {points: 30, floor: 0.08, target: 0.16}
+  stressed_cash_flow: {points: 15, floor: 0, target: 300}
+  dscr: {points: 15, floor: 1.20, target: 1.60}
+  discount: {points: 15, floor: 0.05, target: 0.25}
+  cap_rate: {points: 10, floor: 0.06, target: 0.10}
+  rent_to_price: {points: 5, floor: 0.007, target: 0.012}
+  seller_motivation: {price_drop: 5, stale: 3, on_market_90: 2}
+  hack_uplift: {points: 15, floor: 0.20, target: 0.80, note: "replaces discount for hack deals"}
+
+loans:
+  down_payment: {value: 0.25, kind: criterion, note: "--down-payment overrides"}
+  term_years: {value: 30, kind: criterion, note: "--loan-term overrides"}
+  investor_addon: {value: 1.0, kind: sourced, source: "https://www.bankrate.com/mortgages/investment-property-rates", date: "2026-12-07"}
+  conventional_series: OBMMIC30YF
+  conventional_fallback_series: MORTGAGE30US
+  treasury_series: DGS5
+  dscr_base_date: "2026-12-03"
+  dscr_band_rates:             # 30-yr fixed, 75% LTV, upper end of band, DSCR Capital Partners grid Dec 3, 2026
+    "760+": {rate: 7.500, points: 1.5}
+    "720-759": {rate: 7.875, points: 1.5}
+    "680-719": {rate: 8.375, points: 1.5}
+    "660-679": {rate: 8.625, points: 2.5}
+  dscr_default_band: "660-679"
+  dscr_ltv_adjust: {"0.70": -0.125, "0.75": 0.0, "0.80": 0.25}
+  dscr_80_ltv_bands: ["760+", "720-759"]   # 80% LTV needs a 700+ score; 680-719 can't be confirmed
+  dscr_crosscheck_url: "https://www.crowdfundedwealth.com/articles/dscr-loan-rates-2026"
+  dscr_crosscheck_tolerance: 0.75
+  rate_cache_max_age_days: 7
+  conventional_rate_override: null
+  dscr_rate_override: null
+
+vacancy_series:
+  Northeast: RRVRNEQ156N
+  Midwest: RRVRMWQ156N
+  South: RRVRSOQ156N
+  West: RRVRWEQ156N
+
+rentcast:
+  per_run_call_cap: {value: 40, kind: tune}
+  monthly_call_cap: {value: 50, kind: tune, note: "free Developer plan"}
+  listing_limit: 500
+  rent_cache_days: {value: 30, kind: tune}
+  value_cache_days: {value: 30, kind: tune}
+  property_cache_days: {value: 90, kind: tune}
+  market_cache_days: {value: 30, kind: tune}
+
+run:
+  max_deals: {value: 10, kind: criterion}
+  max_hack_listings: {value: 2, kind: tune}
+  hack_trigger_beds: {value: 4, kind: criterion}
+  hack_trigger_baths: {value: 3, kind: criterion}
+  hack_suite_beds: {value: 1, kind: criterion, note: "layout assumption: the suite is a 1-bed, 1-bath unit"}
+  hack_suite_baths: {value: 1, kind: criterion}
+  email_bcc: false

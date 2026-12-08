@@ -1,0 +1,27 @@
+review_task:
+  description: >
+    Review the rental deals that passed every financial gate in zip {zip_code}.
+
+    Qualified deal listing IDs: {deal_ids}
+
+    Deals with a discount to value over the flag threshold (each needs an explanation
+    before it can reach the email; reject it if the data cannot explain the gap): {big_discount_ids}
+
+    Other evaluated listings with a layout trigger the Rent Hacker could look at: {candidate_ids}
+
+    For EVERY qualified deal ID, call get_deal_record and get_comps, then decide:
+    - "reject" if the comps do not support the rent or value (for example the comps are
+      a different property type, all much newer construction, or far fewer beds), if a big
+      discount looks like a condition problem, distressed sale or data error, or if a risk
+      makes the computed numbers unreliable. Give the reason.
+    - "keep" otherwise, with a reason and any risk notes a formula misses (HOA rental
+      restrictions, age of the home, price drops that hint at a problem).
+    Set flag_for_hacker to true when the layout suggests a suite or house hack.
+    You may also list other evaluated listing IDs in hacker_flags.
+
+    Rules: use only the listing IDs given above, exactly as written. Never write dollar
+    amounts or percentages; describe them in words ("rent comps are thin", "large discount").
+  expected_output: >
+    A decision (keep or reject) with reason and risk notes for every qualified deal ID,
+    plus an optional list of listing IDs to flag for the Rent Hacker.
+  agent: deal_reviewer

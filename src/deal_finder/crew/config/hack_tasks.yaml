@@ -1,0 +1,16 @@
+hack_task:
+  description: >
+    These listings in zip {zip_code} were flagged for a non-standard rental strategy: {hack_ids}
+
+    Why each was flagged: {hack_reasons}
+
+    For each listing, call price_suite_split, and call price_house_hack if a house hack
+    is plausible. Each tool returns whether the strategy passes every gate and the stress
+    test, using rents from RentCast estimates with comps. Then pick one strategy per
+    listing: "suite_split", "house_hack", or "none" if neither qualifies or the data
+    cannot support it. Explain the pick in words, including the layout assumption the
+    tool reports. Never invent a rent, a layout or a permit, and never write dollar
+    amounts or percentages.
+  expected_output: >
+    One pick (suite_split, house_hack or none) with an explanation for each flagged listing ID.
+  agent: rent_hacker

@@ -1,0 +1,111 @@
+{
+ "rent": 1300,
+ "rentRangeLow": 1170,
+ "rentRangeHigh": 1430,
+ "comparables": [
+  {
+   "id": "comp-1300-0",
+   "formattedAddress": "200 Comp St, Atlanta, GA 30318",
+   "propertyType": "Apartment",
+   "bedrooms": 1,
+   "bathrooms": 2,
+   "squareFootage": 650,
+   "yearBuilt": 1990,
+   "price": 1248,
+   "daysOld": 30,
+   "distance": 0.3,
+   "correlation": 0.98
+  },
+  {
+   "id": "comp-1300-1",
+   "formattedAddress": "201 Comp St, Atlanta, GA 30318",
+   "propertyType": "Apartment",
+   "bedrooms": 1,
+   "bathrooms": 2,
+   "squareFootage": 650,
+   "yearBuilt": 1990,
+   "price": 1274,
+   "daysOld": 31,
+   "distance": 0.3,
+   "correlation": 0.97
+  },
+  {
+   "id": "comp-1300-2",
+   "formattedAddress": "202 Comp St, Atlanta, GA 30318",
+   "propertyType": "Apartment",
+   "bedrooms": 1,
+   "bathrooms": 2,
+   "squareFootage": 650,
+   "yearBuilt": 1990,
+   "price": 1300,
+   "daysOld": 32,
+   "distance": 0.3,
+   "correlation": 0.96
+  },
+  {
+   "id": "comp-1300-3",
+   "formattedAddress": "203 Comp St, Atlanta, GA 30318",
+   "propertyType": "Apartment",
+   "bedrooms": 1,
+   "bathrooms": 2,
+   "squareFootage": 650,
+   "yearBuilt": 1990,
+   "price": 1326,
+   "daysOld": 33,
+   "distance": 0.3,
+   "correlation": 0.95
+  },
+  {
+   "id": "comp-1300-4",
+   "formattedAddress": "204 Comp St, Atlanta, GA 30318",
+   "propertyType": "Apartment",
+   "bedrooms": 1,
+   "bathrooms": 2,
+   "squareFootage": 650,
+   "yearBuilt": 1990,
+   "price": 1352,
+   "daysOld": 34,
+   "distance": 0.3,
+   "correlation": 0.94
+  },
+  {
+   "id": "comp-1300-5",
+   "formattedAddress": "205 Comp St, Atlanta, GA 30318",
+   "propertyType": "Apartment",
+   "bedrooms": 1,
+   "bathrooms": 2,
+   "squareFootage": 650,
+   "yearBuilt": 1990,
+   "price": 1248,
+   "daysOld": 35,
+   "distance": 0.3,
+   "correlation": 0.93
+  },
+  {
+   "id": "comp-1300-6",
+   "formattedAddress": "206 Comp St, Atlanta, GA 30318",
+   "propertyType": "Apartment",
+   "bedrooms": 1,
+   "bathrooms": 2,
+   "squareFootage": 650,
+   "yearBuilt": 1990,
+   "price": 1274,
+   "daysOld": 36,
+   "distance": 0.3,
+   "correlation": 0.92
+  },
+  {
+   "id": "comp-1300-7",
+   "formattedAddress": "207 Comp St, Atlanta, GA 30318",
+   "propertyType": "Apartment",
+   "bedrooms": 1,
+   "bathrooms": 2,
+   "squareFootage": 650,
+   "yearBuilt": 1990,
+   "price": 1300,
+   "daysOld": 37,
+   "distance": 0.3,
+   "correlation": 0.91
+  }
+ ]
+}

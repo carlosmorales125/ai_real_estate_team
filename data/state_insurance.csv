@@ -1,0 +1,3 @@
+# Insurify state average homeowners premium for $300,000 dwelling coverage, Dec 1, 2026, https://insurify.com/homeowners-insurance/knowledge/average-cost-of-homeowners-insurance/ -- only Georgia (from DESIGN.md) filled so far; other states fall back to expenses.default_state_insurance_annual and are flagged
+state,avg_annual_premium_300k
+GA,2496

@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Rental deals for {{ zip }}</title></head>
+<body style="font-family: -apple-system, Segoe UI, Helvetica, Arial, sans-serif; color:#1a1a1a; max-width:760px; margin:0 auto; padding:16px; line-height:1.45;">
+<h1 style="font-size:22px; margin:0 0 4px;">Rental deals for {{ zip }}</h1>
+<div style="color:#555; font-size:13px;">Run {{ run_date }} &middot; {{ deals|length }} deal{{ '' if deals|length == 1 else 's' }}{% if hacks %} &middot; {{ hacks|length }} hack opportunit{{ 'y' if hacks|length == 1 else 'ies' }}{% endif %}</div>
+
+<p style="font-size:15px;">{{ summary }}</p>
+
+<h2 style="font-size:16px; border-bottom:1px solid #ddd; padding-bottom:4px;">Rates used</h2>
+<table style="font-size:13px; border-collapse:collapse;">
+<tr><td style="padding:2px 12px 2px 0;"><b>Conventional investor, {{ inputs.loan_term }}-yr fixed</b></td><td>{{ rates.conventional_rate|rate }}</td></tr>
+<tr><td colspan="2" style="color:#666; padding-bottom:6px;">{{ rates.conventional_source|src }}</td></tr>
+{% for band, r in rates.dscr_rates.items() %}
+{% if not inputs.credit_band or band == inputs.credit_band %}
+<tr><td style="padding:2px 12px 2px 0;"><b>DSCR {{ band }}</b></td><td>{{ r.rate|rate }} + {{ r.points }} points</td></tr>
+{% endif %}
+{% endfor %}
+<tr><td colspan="2" style="color:#666;">{{ rates.dscr_source|src }}. DSCR rates are estimates; get a real quote.</td></tr>
+</table>
+{% if rates.notes %}<ul style="font-size:12px; color:#8a4b00;">{% for n in rates.notes %}<li>{{ n|src }}</li>{% endfor %}</ul>{% endif %}
+
+<h2 style="font-size:16px; border-bottom:1px solid #ddd; padding-bottom:4px;">What was checked</h2>
+<table style="font-size:13px; border-collapse:collapse;">
+<tr><td style="padding:2px 12px 2px 0;">Listings fetched</td><td>{{ funnel.fetched }}</td></tr>
+{% for label, w in funnel.per_window.items() %}
+<tr><td style="padding:2px 12px 2px 16px; color:#555;">{{ label }}</td><td>{{ w.listings }} listed, {{ w.passed_prefilter }} passed quick screens, {{ w.evaluated }} evaluated</td></tr>
+{% endfor %}
+<tr><td style="padding:2px 12px 2px 0;">Rejected as near market value</td><td>{{ funnel.near_market_rejected }}</td></tr>
+<tr><td style="padding:2px 12px 2px 0;">Rent could not be verified</td><td>{{ funnel.rent_rejected }}</td></tr>
+<tr><td style="padding:2px 12px 2px 0;">Failed the gates or stress test</td><td>{{ funnel.gates_failed }}</td></tr>
+<tr><td style="padding:2px 12px 2px 0;">Rejected by the Deal Reviewer</td><td>{{ funnel.reviewer_rejected }}</td></tr>
+<tr><td style="padding:2px 12px 2px 0;">Stopped because</td><td>{{ funnel.stop_reason }}</td></tr>
+{% if market_dom %}<tr><td style="padding:2px 12px 2px 0;">Zip median days on market</td><td>{{ market_dom|num(0) }}</td></tr>{% endif %}
+{% if rent_trend and rent_trend.yoy_change is not none %}<tr><td style="padding:2px 12px 2px 0;">Zip median rent trend</td><td>{{ rent_trend.yoy_change|pct }} year over year ({{ rent_trend.latest_month }})</td></tr>{% endif %}
+</table>
+<p style="font-size:12px; color:#555;">Assumptions: {{ inputs.down_payment|pct(0) }} down, {{ inputs.loan_term }}-year loans, management {{ a.v('expenses.management_pct')|pct(0) }} of rent plus {{ a.v('expenses.leasing_fee_annual')|money }} a year leasing, maintenance {{ a.v('expenses.maintenance_pct')|pct(0) }}, CapEx {{ a.v('expenses.capex_annual')|money }} a year, closing costs {{ a.v('expenses.closing_cost_pct')|pct(0) }}. Gates: cap rate {{ a.v('gates.min_cap_rate')|pct(0) }}, cash flow {{ a.v('gates.min_cash_flow_monthly')|money }} a month, cash-on-cash {{ a.v('gates.min_cash_on_cash')|pct(0) }}, DSCR {{ a.v('gates.min_dscr')|num(2) }}, stressed cash flow at least {{ a.v('gates.min_stressed_cash_flow_monthly')|money }}.</p>
+
+{% if not deals %}
+<h2 style="font-size:16px;">No deals found</h2>
+<p>No listing in {{ zip }} met the criteria. The counts above show where each listing dropped out; the attached workbook has a row and a reason for every one.</p>
+{% endif %}
+
+{% for d in deals %}
+{% set l = d.listing %}{% set r = d.rec %}
+<div style="border:1px solid #ddd; border-radius:6px; padding:12px; margin:16px 0;">
+<div style="font-size:17px; font-weight:600;">{{ loop.index }}. {{ l.formattedAddress }}</div>
+<div style="color:#555; font-size:13px;">{{ l.bedrooms|num(0) }} bd &middot; {{ l.bathrooms|num(1) }} ba &middot; {{ l.squareFootage|num(0) if l.squareFootage else 'n/a' }} sq ft &middot; built {{ l.yearBuilt or 'n/a' }}{% if r.units > 1 %} &middot; {{ r.units }} units{% endif %} &middot; {{ r.window_label }} ({{ r.days_on_market }} days)</div>
+<div style="font-size:15px; margin:6px 0;">List {{ l.price|money }} &middot; value {{ r.value.value_estimate|money }} ({{ r.value.discount|pct }} below) &middot; <b>score {{ r.score.total|num(1) }}</b></div>
+{% if d.note %}<p style="margin:6px 0;"><i>{{ d.note }}</i></p>{% endif %}
+{% if r.price_drops.drops %}<div style="font-size:13px;">Price history: {% for p in r.price_drops.drops %}{{ p.date }} {{ p.old_price|money }} &rarr; {{ p.new_price|money }} ({{ p.pct|pct }}){% if p.kind == 'relisted lower' %}, relisted lower{% endif %}{{ '; ' if not loop.last }}{% endfor %}</div>{% endif %}
+<div style="font-size:13px;">Rent used {{ r.rent.underwriting_rent|money }} a month (RentCast {{ r.rent.rent_estimate|money }}, range {{ r.rent.range_low|money }} to {{ r.rent.range_high|money }}, {{ r.rent.comps_kept }} comps within {{ a.v('rent.max_radius_miles') }} mi){% if r.rent.unit_assumption %}; {{ r.rent.unit_assumption|src }}{% endif %}</div>
+<table style="font-size:13px; border-collapse:collapse; margin-top:8px; width:100%;">
+<tr style="background:#f4f4f4;"><th align="left" style="padding:4px;">Loan</th><th align="right">Rate</th><th align="right">Cash flow /mo</th><th align="right">Cash-on-cash</th><th align="right">Cap rate</th><th align="right">DSCR</th><th align="right">Stressed /mo</th><th align="center">Passes</th></tr>
+{% for loan in [d.conventional, d.dscr] if loan %}
+<tr><td style="padding:4px;">{{ loan.loan }}</td><td align="right">{{ loan.rate|rate }}</td><td align="right">{{ loan.cash_flow_monthly|money }}</td><td align="right">{{ loan.cash_on_cash|pct }}</td><td align="right">{{ loan.cap_rate|pct }}</td><td align="right">{{ loan.dscr|num(2) }}{% if loan.lender_dscr is defined %} (lender {{ loan.lender_dscr|num(2) }}){% endif %}</td><td align="right">{{ loan.stressed_cash_flow_monthly|money }}</td><td align="center">{{ 'yes' if loan.passes else 'no' }}</td></tr>
+{% endfor %}
+</table>
+{% if d.all_bands %}
+<div style="font-size:12px; margin-top:6px;">DSCR loan by credit band:
+{% for b in d.all_bands %}{{ b.band }}: {{ b.cash_flow_monthly|money }}/mo, {{ b.cash_on_cash|pct }} CoC{{ ' (passes)' if b.passes else '' }}{{ '; ' if not loop.last }}{% endfor %}.
+Works for: {{ r.dscr_bands_passing|join(', ') if r.dscr_bands_passing else 'no band' }}.</div>
+{% endif %}
+{% if d.best %}
+<div style="font-size:12px; color:#444; margin-top:6px;">On the {{ d.best.loan }} loan: rent-to-price {{ d.best.rent_to_price|pct(2) }}, big-repair payback {{ d.best.repair_payback_months|num(1) }} months on a {{ d.best.big_repair_cost|money }} roof, year-one principal paydown {{ d.best.principal_paydown_y1|money }}. Monthly expenses: tax {{ d.best.opex.tax|money }}, insurance {{ d.best.opex.insurance|money }}, vacancy {{ d.best.opex.vacancy|money }}, management {{ d.best.opex.management|money }}, leasing {{ d.best.opex.leasing_fee|money }}, maintenance {{ d.best.opex.maintenance|money }}, CapEx {{ d.best.opex.capex|money }}, HOA {{ d.best.opex.hoa|money }}, total {{ d.best.opex.total|money }}.</div>
+<div style="font-size:11px; color:#777;">Tax: {{ r.expense_sources.tax|src }}. Insurance: {{ r.expense_sources.insurance|src }}. Vacancy: {{ r.expense_sources.vacancy|src }}. DSCR loans usually carry a 1 to 5 year prepayment penalty (not modeled).</div>
+{% endif %}
+{% if r.reviewer %}<div style="font-size:13px; margin-top:6px;"><b>Reviewer:</b> {{ r.reviewer.reason }}{% if r.reviewer.risk_notes %}<ul style="margin:2px 0;">{% for n in r.reviewer.risk_notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}</div>{% endif %}
+<div style="font-size:12px; margin-top:6px;"><b>Before you offer:</b><ul style="margin:2px 0;">{% for c in r.checklist %}<li>{{ c }}</li>{% endfor %}</ul></div>
+<div style="font-size:11px; color:#777;">RentCast ID: [{{ r.id }}] &middot; MLS {{ l.mlsNumber or 'n/a' }} &middot; {% if d.search_link %}<a href="{{ d.search_link }}">address search link (not a source)</a>{% endif %}</div>
+</div>
+{% endfor %}
+
+{% if hacks %}
+<h2 style="font-size:16px; border-bottom:1px solid #ddd; padding-bottom:4px;">Hack opportunities</h2>
+<p style="font-size:12px; color:#555;">Separate from the deals above. These skip the near-market check because the edge is the layout, but they pass every cash-flow gate and the stress test on the hacked rent.</p>
+{% for hv in hacks %}
+{% set l = hv.listing %}{% set h = hv.h %}
+<div style="border:1px dashed #bbb; border-radius:6px; padding:12px; margin:12px 0;">
+<div style="font-size:16px; font-weight:600;">{{ l.formattedAddress }}: {{ h.strategy|replace('_', ' ') }}</div>
+<div style="font-size:13px;">List {{ l.price|money }} &middot; whole-house rent {{ h.whole_rent|money }} &middot; main {{ h.parts.main|money }} + suite {{ h.parts.suite|money }}{% if h.strategy == 'house_hack' %} (owner lives in the suite; rented part {{ h.hacked_rent|money }}){% else %} = {{ h.hacked_rent|money }}{% endif %} &middot; uplift {{ h.uplift|pct }} &middot; <b>score {{ h.score.total|num(1) }}</b></div>
+<div style="font-size:12px; color:#555;">Layout assumption: {{ h.layout_assumption|src }}{% if h.occupancy_assumption %}; {{ h.occupancy_assumption|src }}{% endif %}</div>
+{% if hv.best %}<div style="font-size:13px;">{{ hv.best.loan }} at {{ hv.best.rate|rate }}: cash flow {{ hv.best.cash_flow_monthly|money }}/mo, cash-on-cash {{ hv.best.cash_on_cash|pct }}, DSCR {{ hv.best.dscr|num(2) }}, stressed {{ hv.best.stressed_cash_flow_monthly|money }}/mo</div>{% endif %}
+{% if hv.note %}<p style="margin:6px 0;"><i>{{ hv.note }}</i></p>{% endif %}
+{% if h.explanation %}<div style="font-size:13px;"><b>Rent Hacker:</b> {{ h.explanation }}</div>{% endif %}
+<div style="font-size:12px;"><b>Legality checklist (clear before any offer):</b><ul style="margin:2px 0;">{% for c in h.legality_checklist %}<li>{{ c }}</li>{% endfor %}</ul></div>
+<div style="font-size:11px; color:#777;">RentCast ID: [{{ hv.rec.id }}] &middot; MLS {{ l.mlsNumber or 'n/a' }}</div>
+</div>
+{% endfor %}
+{% endif %}
+
+<p style="font-size:11px; color:#777; margin-top:24px;">Every number comes from RentCast and FRED data and the formulas in assumptions.yaml; agents wrote only the words. The attached workbook has one row per listing fetched, with the reason for each decision.</p>
+</body></html>

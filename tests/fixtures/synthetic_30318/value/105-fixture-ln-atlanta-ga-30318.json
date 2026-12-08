@@ -1,0 +1,85 @@
+{
+ "price": 200000,
+ "priceRangeLow": 180000,
+ "priceRangeHigh": 220000,
+ "comparables": [
+  {
+   "id": "comp-200000-0",
+   "formattedAddress": "200 Comp St, Atlanta, GA 30318",
+   "propertyType": "Single Family",
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "squareFootage": 1300,
+   "yearBuilt": 1990,
+   "price": 192000,
+   "daysOld": 30,
+   "distance": 0.3,
+   "correlation": 0.98
+  },
+  {
+   "id": "comp-200000-1",
+   "formattedAddress": "201 Comp St, Atlanta, GA 30318",
+   "propertyType": "Single Family",
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "squareFootage": 1300,
+   "yearBuilt": 1990,
+   "price": 196000,
+   "daysOld": 31,
+   "distance": 0.3,
+   "correlation": 0.97
+  },
+  {
+   "id": "comp-200000-2",
+   "formattedAddress": "202 Comp St, Atlanta, GA 30318",
+   "propertyType": "Single Family",
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "squareFootage": 1300,
+   "yearBuilt": 1990,
+   "price": 200000,
+   "daysOld": 32,
+   "distance": 0.3,
+   "correlation": 0.96
+  },
+  {
+   "id": "comp-200000-3",
+   "formattedAddress": "203 Comp St, Atlanta, GA 30318",
+   "propertyType": "Single Family",
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "squareFootage": 1300,
+   "yearBuilt": 1990,
+   "price": 204000,
+   "daysOld": 33,
+   "distance": 0.3,
+   "correlation": 0.95
+  },
+  {
+   "id": "comp-200000-4",
+   "formattedAddress": "204 Comp St, Atlanta, GA 30318",
+   "propertyType": "Single Family",
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "squareFootage": 1300,
+   "yearBuilt": 1990,
+   "price": 208000,
+   "daysOld": 34,
+   "distance": 0.3,
+   "correlation": 0.94
+  },
+  {
+   "id": "comp-200000-5",
+   "formattedAddress": "205 Comp St, Atlanta, GA 30318",
+   "propertyType": "Single Family",
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "squareFootage": 1300,
+   "yearBuilt": 1990,
+   "price": 192000,
+   "daysOld": 35,
+   "distance": 0.3,
+   "correlation": 0.93
+  }
+ ]
+}

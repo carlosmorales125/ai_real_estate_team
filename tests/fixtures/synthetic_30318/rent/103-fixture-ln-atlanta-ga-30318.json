@@ -1,0 +1,46 @@
+{
+ "rent": 2300,
+ "rentRangeLow": 2070,
+ "rentRangeHigh": 2530,
+ "comparables": [
+  {
+   "id": "comp-2300-0",
+   "formattedAddress": "200 Comp St, Atlanta, GA 30318",
+   "propertyType": "Single Family",
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "squareFootage": 1400,
+   "yearBuilt": 1990,
+   "price": 2208,
+   "daysOld": 30,
+   "distance": 0.3,
+   "correlation": 0.98
+  },
+  {
+   "id": "comp-2300-1",
+   "formattedAddress": "201 Comp St, Atlanta, GA 30318",
+   "propertyType": "Single Family",
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "squareFootage": 1400,
+   "yearBuilt": 1990,
+   "price": 2254,
+   "daysOld": 31,
+   "distance": 0.3,
+   "correlation": 0.97
+  },
+  {
+   "id": "comp-2300-2",
+   "formattedAddress": "202 Comp St, Atlanta, GA 30318",
+   "propertyType": "Single Family",
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "squareFootage": 1400,
+   "yearBuilt": 1990,
+   "price": 2300,
+   "daysOld": 32,
+   "distance": 0.3,
+   "correlation": 0.96
+  }
+ ]
+}
