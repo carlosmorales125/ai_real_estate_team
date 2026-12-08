@@ -12,6 +12,7 @@ from typing import Any, Callable
 
 import httpx
 
+from deal_finder.redact import safe_error
 from deal_finder.rentcast.cache import Cache, utcnow
 
 FRED_URL = "https://api.stlouisfed.org/fred/series/observations"
@@ -87,7 +88,7 @@ class FredClient:
         try:
             value, obs_date = self._fetch(series, {})
         except Exception as exc:  # network, auth, parse: fall back to cache
-            self.errors.append(f"{series}: {exc}")
+            self.errors.append(f"{series}: {safe_error(exc)}")
             hit = self.cache.get("rates", f"{series}|latest", timedelta(days=self.max_age_days))
             if hit:
                 d, fetched = hit
@@ -108,7 +109,7 @@ class FredClient:
         try:
             value, obs_date = self._fetch(series, {"observation_end": on})
         except Exception as exc:
-            self.errors.append(f"{series} on {on}: {exc}")
+            self.errors.append(f"{series} on {on}: {safe_error(exc)}")
             return None
         fetched = self.cache.put("rates", key, {"value": value, "date": obs_date})
         return Observation(series, value, obs_date, "api", fetched.isoformat(), url)

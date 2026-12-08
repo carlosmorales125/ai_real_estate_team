@@ -136,7 +136,7 @@ def subject(ctx: RunContext, run_date: date) -> str:
 
 def render_email(ctx: RunContext, narrative: EmailNarrative, run_date: date) -> tuple[str, str, FigureTracker]:
     tracker = FigureTracker()
-    env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]),
+    env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html", "html.j2"]),
                       trim_blocks=True, lstrip_blocks=True)
     env.filters.update(money=tracker.money, pct=tracker.pct, rate=tracker.rate, num=tracker.num, src=tracker.src)
     data = build_context(ctx, narrative, run_date)

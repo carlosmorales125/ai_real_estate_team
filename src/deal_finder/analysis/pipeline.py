@@ -18,6 +18,7 @@ from deal_finder.analysis.underwriting import ExpenseInputs, stress_test, underw
 from deal_finder.analysis.windows import WINDOWS, window_for, window_label
 from deal_finder.rates.dscr_snapshot import crosscheck
 from deal_finder.rates.fred import FredClient, Observation
+from deal_finder.redact import safe_error
 from deal_finder.rentcast.client import CallCapReached, RentCastClient
 from deal_finder.rentcast.models import Listing, MarketStats, PropertyRecord, RentEstimate, ValueEstimate
 from deal_finder.run_context import ListingRecord, RunContext
@@ -232,7 +233,7 @@ def evaluate_listing(ctx: RunContext, client: RentCastClient, fred: FredClient, 
     except CallCapReached:
         raise
     except Exception as exc:  # API failure: skip and name it, never estimate
-        rec.set_outcome("skipped", rec.stage, "API_ERROR", str(exc)[:300])
+        rec.set_outcome("skipped", rec.stage, "API_ERROR", safe_error(exc)[:300])
         ctx.note(f"skipped {lid}: {exc}")
     finally:
         rec.calls_spent += client.calls_this_run() - before

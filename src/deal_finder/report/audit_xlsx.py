@@ -166,8 +166,18 @@ def write_workbook(ctx: RunContext, path: Path) -> Path:
     _rates_sheet(wb, ctx)
     _comps_sheet(wb, ctx)
     path.parent.mkdir(parents=True, exist_ok=True)
+    _no_formulas(wb)
     wb.save(path)
     return path
+
+
+def _no_formulas(wb: Workbook) -> None:
+    """Store any text starting with '=' as literal text. Cells hold API and agent text, never our own formulas."""
+    for ws in wb.worksheets:
+        for row in ws.iter_rows():
+            for cell in row:
+                if cell.data_type == "f":
+                    cell.data_type = "s"
 
 
 def _kv(ws, rows: list[tuple[Any, ...]]) -> None:

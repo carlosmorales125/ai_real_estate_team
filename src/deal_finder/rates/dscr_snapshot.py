@@ -11,6 +11,8 @@ from typing import Any
 
 import httpx
 
+from deal_finder.redact import safe_error
+
 PCT_RANGE = re.compile(r"(\d{1,2}\.\d{1,3})\s*%?\s*(?:-|–|—|to)\s*(\d{1,2}\.\d{1,3})\s*%")
 
 
@@ -33,7 +35,7 @@ def crosscheck(
             resp = http.get(url, headers={"User-Agent": "deal-finder/0.1"})
         resp.raise_for_status()
     except Exception as exc:
-        result.update(status="unavailable", error=str(exc))
+        result.update(status="unavailable", error=safe_error(exc))
         return result
     ranges = parse_ranges(resp.text)
     if not ranges:
